@@ -1,0 +1,27 @@
+{
+  "name": "sing-english",
+  "version": "0.3.0",
+  "private": true,
+  "description": "A local English shadowing trainer. Connection, not perfection.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/unit/*.test.js test/property/*.test.js test/integration/*.test.js",
+    "portable:export": "node scripts/export-portable.js",
+    "portable:verify": "node scripts/verify-portable.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "dotenv": "^17.2.3",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "proper-lockfile": "^4.1.2"
+  },
+  "devDependencies": {
+    "fast-check": "^4.10.3"
+  }
+}

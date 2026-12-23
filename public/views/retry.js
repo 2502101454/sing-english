@@ -1,0 +1,12 @@
+import { escapeHtml as e } from '../lib/utils.js';
+import { recordControl, sentenceText, recognizedText, resultSourceSummary, taskRecordingBlocks } from './shared.js';
+import { taskLabel, taskCompared, taskStatus } from '../lib/tasks.js';
+export function render(state) {
+  const item = state.detail.items.find((entry) => entry.id === state.route.itemId);
+  if (!item) return `<section class="retry-page"><a class="back-link" href="#/chapters/${state.route.chapterId}">← Back to chapter</a><h1>This task has changed</h1><p class="muted">Go back to the chapter and choose a current task to keep practicing.</p></section>`;
+  const index = state.detail.items.indexOf(item);
+  const previous = state.detail.items[index - 1], next = state.detail.items[index + 1];
+  const blocked = state.recording || state.uploading || state.pendingUpload;
+  const navigation = (target, text) => target ? `<a class="button secondary ${blocked ? 'disabled' : ''}" href="#/chapters/${state.detail.chapter.id}/items/${target.id}" ${blocked ? 'aria-disabled="true" tabindex="-1"' : ''}>${text}</a>` : '<span></span>';
+  return `<section class="retry-page"><a class="back-link" href="#/chapters/${state.detail.chapter.id}">← Back to ${e(state.detail.chapter.title)}</a><div class="eyebrow">ONE PARAGRAPH AT A TIME</div><h1>${e(taskLabel(item))}</h1><p class="muted">Task ${item.seq} of ${state.detail.items.length} · Read the whole paragraph at your own pace.</p><article class="panel"><div class="sentence-meta"><span>Original text</span><span class="sentence-status"><span class="status-badge ${item.passed ? '' : 'wait'}">${taskStatus(item)}</span>${taskCompared(item) ? `<span class="percent">Text match ${item.score}%</span>` : ''}</span></div>${resultSourceSummary(item, state.detail)}<div class="sentence-text" lang="en">${sentenceText(item)}</div>${recognizedText(item)}${item.unmatchedWords?.length ? `<p class="muted small-text">Unmatched words: <span style="color:var(--orange)">${e(item.unmatchedWords.join(' '))}</span></p>` : ''}${recordControl(state, true)}${taskRecordingBlocks(item, state)}</article><nav class="task-navigation" aria-label="Task navigation">${navigation(previous, '← Previous task')}<a class="text-link" href="#/chapters/${state.detail.chapter.id}">All tasks</a>${navigation(next, 'Next task →')}</nav><p class="note-divider">Only your recording, topic background, and keywords are sent for recognition. The original task text is compared locally after transcription.</p></section>`;
+}

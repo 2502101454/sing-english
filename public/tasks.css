@@ -1,0 +1,92 @@
+.input-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 0}
+.input-mode{display:block;text-align:left;white-space:normal;background:var(--card);border-color:var(--line);color:var(--ink);padding:19px}
+.input-mode span{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:5px}
+.input-mode.active{background:var(--green-soft);border-color:#8da388;box-shadow:inset 0 0 0 1px #8da388}
+.site-header nav a.button.active{color:#fff}
+.text-link.disabled{pointer-events:none;opacity:.42}
+.reading-selection{margin:22px 0}
+.reading-selection h2{margin-bottom:9px}
+.reading-selection p{margin-bottom:0}
+.selection-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.selection-actions .button{margin-left:auto;font-size:13px}
+.selection-count{font-size:12px;color:var(--green);font-weight:600}
+.task-check{display:flex;align-items:center;gap:7px;width:max-content;font-size:11px;color:var(--muted);margin:0 0 10px;cursor:pointer}
+.task-check input{accent-color:var(--green);width:16px;height:16px;margin:0}
+.continuous-note{background:var(--green-soft);border:1px solid var(--line);border-radius:9px;padding:15px 18px;font-size:13px;margin:22px 0}
+.continuous-note p{margin:5px 0 0;color:var(--muted)}
+.continuous-paragraphs{display:flex;flex-direction:column;gap:18px}
+.continuous-page>.recorder-panel{position:sticky;top:12px;z-index:10;box-shadow:0 4px 18px #00000010}
+.continuous-paragraphs .panel+.panel{margin-top:0}
+.continuous-task .sentence-meta h2{font-size:14px;color:var(--green);margin:0}
+.continuous-task .sentence-text{font-size:23px}
+.continuous-task.passed{border-left:3px solid #749478}
+.continuous-result{margin-top:24px}
+.batch-score{font-size:13px;color:var(--green)}
+.batch-log-label{font-size:10px;color:var(--green)}
+.input-modes+.form-panel{margin-top:20px}
+.input-empty{padding:28px 15px;text-align:center;border:1px dashed var(--line);border-radius:9px;margin:10px 0 24px}
+.input-empty p{margin:0}
+.task-review>.section-heading{margin-bottom:10px}
+.task-editor{border:1px solid var(--line);border-radius:10px;padding:18px;margin:22px 0;min-width:0}
+.task-editor legend{padding:0 7px;color:var(--green);font-size:12px;overflow-wrap:anywhere;max-width:100%}
+.task-editor-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.task-editor .field{margin-bottom:16px}
+.task-editor textarea{font-family:Georgia,"Times New Roman",serif;font-size:17px;min-height:135px}
+.task-editor-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.task-preview{border-top:1px solid var(--line);padding-top:22px;margin:26px 0}
+.task-preview h2{font-size:16px}
+.task-preview ol{margin:0;padding-left:22px;max-height:400px;overflow:auto}
+.task-preview li{font-size:12px;padding:5px 0 12px}
+.task-preview li strong{color:var(--green);font-weight:500}
+.task-preview li p{font-family:Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:15px;margin:5px 0 0}
+.task-progress-panel{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--green-soft);border-color:#d4dfcd}
+.task-progress-panel>div{flex:1;min-width:0}
+.task-progress-panel h2{font-size:24px;margin:0 0 7px}
+.task-progress-panel p{margin:0}
+.task-progress-panel .progress{background:#d7dfcf;margin-bottom:0;max-width:350px}
+.task-progress-panel .button{flex-shrink:0}
+.task-label{overflow-wrap:anywhere}
+.result-source{font-size:11px;line-height:1.6;color:var(--muted);margin:0 0 12px}
+.result-source strong{font-weight:600;color:var(--green)}
+.task-recordings{display:flex;flex-direction:column;gap:10px;min-width:0}
+.task-recording-link{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.task-recording-link>span{flex-basis:100%}
+.task-recording-link .text-link{font-size:11px}
+.sentence-bottom>.button{flex-shrink:0}
+.task-recording-section{border-top:1px solid var(--line);padding-top:19px;margin-top:22px}
+.task-recording-section h2{font-size:15px;margin-bottom:9px}
+.sentence-meta{gap:12px}
+.sentence-status{flex-shrink:0}
+.sentence-header{flex-wrap:wrap}
+.filters{flex-wrap:wrap}
+.task-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0;font-size:13px}
+.task-navigation .button{font-size:13px;padding:10px 14px}
+.legacy-note{border-left:2px solid var(--line);padding-left:14px;margin-top:20px}
+.legacy-recording{margin-top:24px}
+.legacy-recording>summary{cursor:pointer;color:var(--muted);font-size:13px}
+.rebuild-option{display:flex;align-items:flex-start;gap:10px;font-size:13px;margin:20px 0}
+.rebuild-option input{margin-top:6px}
+.log-meta{flex-wrap:wrap}
+.retry-page h1{font-size:32px;overflow-wrap:anywhere}
+.transcription-mode{padding:17px 19px;margin:0 0 22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.transcription-switch{display:flex;align-items:center;gap:11px;width:max-content;max-width:100%;font-size:14px;font-weight:600;cursor:pointer}
+.transcription-switch input{width:19px;height:19px;flex-shrink:0;accent-color:var(--green)}
+.transcription-switch:has(input:disabled){cursor:default;opacity:.65}
+.transcription-mode .inline-error{margin-bottom:0}
+.chapter-page{padding-bottom:120px}
+.page-jump{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(110px + env(safe-area-inset-bottom));z-index:70;display:grid;gap:8px}
+.page-jump button{min-width:80px;min-height:44px;padding:9px 12px;font-size:12px;background:var(--card);color:var(--green);border-color:var(--line);box-shadow:0 3px 14px #263a2b15}
+@media(max-width:600px){
+  .page-jump{right:max(12px,env(safe-area-inset-right))}
+  .selection-actions .button{margin-left:0;flex-basis:100%}.selection-actions{gap:8px}
+  .continuous-task .sentence-text{font-size:21px}
+  .input-modes{gap:9px}.input-mode{padding:14px}.input-mode span{font-size:11px}
+  .task-editor{padding:14px}.task-editor-labels{grid-template-columns:1fr;gap:0}
+  .task-progress-panel{display:block}.task-progress-panel .button{margin-top:20px}
+  .task-progress-panel h2{font-size:22px}.sentence-meta{align-items:flex-start;flex-wrap:wrap}
+  .sentence-bottom{align-items:flex-start;flex-wrap:wrap}
+  .sentence-header{display:block}.sentence-header .filters{display:flex;width:max-content;max-width:100%;margin-top:12px}
+  .task-navigation{gap:8px;flex-wrap:wrap}.task-navigation .button{padding:9px 10px;font-size:12px}
+  .task-navigation>.text-link{order:3;flex-basis:100%;text-align:center}
+  .retry-page h1{font-size:26px}.retry-page .sentence-text{font-size:21px}
+}

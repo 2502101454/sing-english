@@ -1,0 +1,17 @@
+services:
+  trainer:
+    image: sing-english:finch-local
+    user: "${SING_ENGLISH_FINCH_USER:-0:0}"
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      PORT: "3000"
+    volumes:
+      - type: bind
+        source: ./data
+        target: /app/data
+      - type: bind
+        source: ./.env
+        target: /app/.env
+        read_only: true
+    stop_grace_period: 10s

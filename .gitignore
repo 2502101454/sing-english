@@ -1,0 +1,13 @@
+.env
+data/
+node_modules/
+.idea/
+.DS_Store
+coverage/
+test-results/
+exports/
+tmp/
+output/
+.sing-english-finch-installed
+.sing-english-finch-image-id
+.sing-english-*
