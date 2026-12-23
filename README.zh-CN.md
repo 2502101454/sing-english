@@ -59,6 +59,22 @@ You can start with a short conversation.
 | 练习记录 | 在 `Practice log` 查看已完成比对的 Task 结果与当时的角色、时间标签 |
 | 安装与迁移 | macOS 使用 Finch；本地导出镜像、数据库、录音和配置，用户自行传到新电脑 |
 
+## 快速启动（Windows 11 x64 + Finch）
+
+确认已开启硬件虚拟化，在项目目录双击 `setup-finch.cmd`。首次运行需要联网，安装 WSL 2 和 Finch 时可能弹出管理员授权窗口。如果 Windows 提示重启，重启后再次双击脚本。脚本会构建镜像、启动应用并打开 [Sing English](http://127.0.0.1:3000)。
+
+新安装默认使用 `E:\DevTools`。如需换盘，请先查看 [Windows 安装说明](docs/WINDOWS.md)。要使用 AI 功能，请在本地 `.env` 中填写 `OPENAI_API_KEY`，然后停止并重新启动应用。请勿公开 `.env` 和 `data/`。
+
+在项目目录打开 PowerShell，按需执行以下命令。
+
+```powershell
+.\setup-finch.cmd start  # 使用已有镜像启动
+.\setup-finch.cmd stop   # 停止应用，保留录音和数据库
+.\setup-finch.cmd setup  # 修改代码后重新构建并启动
+.\setup-finch.cmd check  # 检查 Finch 和 Compose
+.\setup-finch.cmd logs   # 查看应用日志
+```
+
 ## 快速启动（macOS + Finch）
 
 项目统一使用 Finch 安装、运行和迁移。在项目目录打开终端，先检查已有运行环境：

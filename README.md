@@ -59,6 +59,22 @@ Each chapter has ordered tasks, recordings, comparison results, recognition cont
 | Practice history | Review completed task comparisons with their speaker and timestamp snapshots. |
 | Local setup and migration | Use Finch on macOS; export the image, database, recordings, and settings to local files for transfer to another computer. |
 
+## Quick start on Windows 11 x64
+
+Enable virtualization and double-click `setup-finch.cmd` in the project folder. The first run needs internet access and may request administrator approval to install WSL 2 and Finch. If Windows requests a restart, restart and run the launcher again. Setup builds the image, starts the app and opens [Sing English](http://127.0.0.1:3000).
+
+New installations default to `E:\DevTools`. To use another drive, see [Windows setup](docs/WINDOWS.md) before starting. For AI features, set `OPENAI_API_KEY` in the local `.env`, then stop and start the app. Keep `.env` and `data/` private.
+
+Run these commands in PowerShell from the project folder.
+
+```powershell
+.\setup-finch.cmd start  # Reuse the existing image
+.\setup-finch.cmd stop   # Keep recordings and database
+.\setup-finch.cmd setup  # Rebuild and start after code changes
+.\setup-finch.cmd check  # Check Finch and Compose
+.\setup-finch.cmd logs   # Show application logs
+```
+
 ## Quick start: macOS + Finch
 
 Finch is the supported setup, runtime, and migration entry point. From the project directory, check your environment:
